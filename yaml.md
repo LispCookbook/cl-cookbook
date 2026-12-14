@@ -22,7 +22,7 @@ It is in Quicklisp:
 
 This gives us the `yaml` global nickname.
 
-*NB: this Github repository was archived and we don't know of an org that took over maintenance.*
+*NB: this Github repository was archived. [cl-remiyaml](https://fossil.cyberia9.org/cl-remiyaml/index) is an active fork, "with a few fixes", and is NOT considered a drop-in replacement, although it is very similar.*
 
 ### Parsing
 
