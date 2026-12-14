@@ -72,6 +72,7 @@ The CL Cookbook aims to tackle all sort of topics, for the beginner and for the 
 * [Databases](databases.html)
 * File formats:
   * [CSV](csv.md)
+  * [YAML](yaml.md)
 * [Foreign Function Interfaces](ffi.html)
 * [Building Dynamic Libraries](dynamic-libraries.html)
 * [GUI programming](gui.html)
