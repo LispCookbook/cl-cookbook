@@ -2087,7 +2087,9 @@ my-plist
 Structures offer a way to store data in named slots. They support
 single inheritance.
 
-Classes provided by the Common Lisp Object System (CLOS) are more flexible however structures may offer better performance (see for example the SBCL manual). Moreover, structures are compared slotwise by the builtin function `equalp`, whereas no builtin comparison function compares class instances other than by object identity. One use case where this matters is hash tables: structures can be used as keys in hash tables whose `:test` function is `equalp`.
+Classes provided by the Common Lisp Object System (CLOS) are more flexible however structures may offer better performance (see for example the SBCL manual).
+
+Moreover, structures are compared slotwise by the builtin function `equalp`, whereas no builtin comparison function compares class instances other than by object identity. One use case where this matters is hash tables: structures can be used as keys in hash tables whose `:test` function is `equalp`.
 
 ### Creation
 
@@ -2200,6 +2202,33 @@ A predicate function is generated:
 (person-p *me*)
 T
 ~~~
+
+### Equality
+
+Two structures can be checked for equality with `equalp`. They are
+considered equal when each of their slot is equal (by `equalp`).
+
+Said otherwise, `equalp` descends into each slot while `equal` doesn't.
+
+We recall that `equalp` is case-insensitive for strings,
+for numbers it checks their numerical value, not their type.
+
+```lisp
+(defparameter *john* (make-person))
+
+(defparameter *other-john* (make-person))
+
+(equalp *other-john* *john*)
+;; => T
+;; This is true despite our two structures being different objects in memory.
+
+(equal *other-john* *john*)
+;; => NIL
+
+(equal *john* *john*)
+;; => T
+```
+
 
 ### Single inheritance
 
