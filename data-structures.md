@@ -304,7 +304,7 @@ taken from the input list.
 
 We can destructure lists and nested lists, with a fixed or a variable
 number of elements, we can provide defaults to absent elements, and we
-can match the keys of property lists, using the lambla list keywords
+can match the keys of property lists, using the lambda list keywords
 we know from a `defun` or a `defmacro`: `&key`, `&rest`,
 `&allow-other-keys`, etc.
 
@@ -1065,9 +1065,15 @@ You can also use `pushnew`, that modifies the list (see above).
 
 **Arrays** have constant-time access characteristics.
 
-They can be fixed or adjustable. A *simple array* is neither displaced
-(using `:displaced-to`, to point to another array) nor adjustable
-(`:adjust-array`), nor does it have a fill pointer (`fill-pointer`,
+Its elements are laid out flat in memory.
+
+They can be fixed or adjustable, meaning that they grow automatically
+ as data is appended to them (using `:adjustable t`,
+ `adjust-array array dimensions`).
+
+A *simple array* is neither displaced
+(using `:displaced-to`, to point to another array) nor adjustable,
+nor does it have a fill pointer (`fill-pointer`,
 that moves when we add or remove elements).
 
 A **vector** is an array with rank 1 (of one dimension). It is also a
@@ -1075,6 +1081,9 @@ A **vector** is an array with rank 1 (of one dimension). It is also a
 
 A *simple vector* is a simple array that is also not specialized (it
 doesn't use `:element-type` to set the types of the elements).
+
+A string is under the hood a specialized vector of characters. A
+`bit-vector` is a specialized vector of `'bit`s.
 
 
 ### Create an array, one or many dimensions
