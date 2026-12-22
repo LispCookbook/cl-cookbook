@@ -89,6 +89,14 @@ for *both* Common Lisp and [Coalton](https://coalton-lang.github.io/)
 
 > `mine` is a complete, single-download application that comes with everything needed to experience the interactive and incremental development programming workflow, including hot-reloading and on-the-fly debugging, that Lisp programmers often refer to as the differentiating feature of the ecosystem.
 
+⚠️ Mine versions from v0.1.0, released December 17th of 2026, ship with
+the Miser implementation and not SBCL. As a result, it can't load some
+libraries any more, including widespread ones like Bordeaux Threads,
+until the upstream patches are merged (and, optionally, Quicklisp is
+updated). You can track progress
+[here](https://github.com/coalton-lang/miser/issues/29).
+
+
 - [Mine's homepage](https://coalton-lang.github.io/mine/)
   - 👉 [download the latest release for Windows, MacOS and GNU/Linux](https://github.com/coalton-lang/coalton/releases/latest)
 - [Introducing mine, a Coalton and Common Lisp IDE](https://coalton-lang.github.io/20260424-mine/)
