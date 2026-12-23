@@ -63,7 +63,7 @@ these other ways:
 ~~~
 
 
-## Accessing Substrings
+## Accessing substrings
 
 As a string is a sequence, you can access substrings with the `subseq`
 function. The index into the string is, as always, zero-based. The third,
@@ -115,7 +115,7 @@ CL-USER> *my-string*
 "Harpo Mar"
 ~~~
 
-## Accessing Individual Characters
+## Accessing individual characters
 
 You can use the function `char` to access individual characters of a string. `char`
 can also be used in conjunction with `setf`.
@@ -215,7 +215,7 @@ CL-USER> *my-string*
 ~~~
 
 
-## Concatenating Strings
+## Concatenating strings
 
 The name says it all: `concatenate` is your friend. Note that this is a generic
 sequence function and you have to provide the result type as the first argument.
@@ -307,7 +307,7 @@ CL-USER> (with-output-to-string (stream)
 "Zappa, 1940 - 1993"
 ~~~
 
-## Processing a String One Character at a Time
+## Processing a string one character at a time
 
 Use the `map` function to process a string one character at a time.
 
@@ -795,7 +795,7 @@ LispWorks also has a [parse-float](http://www.lispworks.com/documentation/lw51/L
 See also [parse-number](https://github.com/sharplispers/parse-number).
 
 
-## Converting a Number to a String
+## Converting a number to a string
 
 The general function `write-to-string` or one of its simpler variants
 `prin1-to-string` or `princ-to-string` may be used to convert a number to a
@@ -815,24 +815,38 @@ CL-USER> (write-to-string (/ 1 3))
 "1/3"
 ~~~
 
-## Comparing Strings
+## Comparing strings
 
 The general functions `equal` and `equalp` can be used to test whether two strings
 are equal. The strings are compared element-by-element, either in a
-case-sensitive manner (`equal`) or not (`equalp`). There's also a bunch of
-string-specific comparison functions. You'll want to use these if you're
-deploying implementation-defined attributes of characters. Check your vendor's
-documentation in this case.
+case-sensitive manner (`equal`) or not (`equalp`).
+
+There's also a bunch of string-specific comparison functions. They are
+stricter in their argument types (they only want strings), and they
+have key arguments specific for string comparison, for example `string=`:
+
+    :start1 0 :start2 0 [ :end1 :end2 ]
+
+this allows to compare only parts of strings.
 
 Here are a few examples. Note that all functions that test for inequality return the position of the first mismatch as a generalized boolean. You can also use the generic sequence function `mismatch` if you need more versatility.
 
 ~~~lisp
 CL-USER> (string= "Marx" "Marx")
 T
+;; case sensitive:
 CL-USER> (string= "Marx" "marx")
 NIL
+
+;; start the comparison on a substring:
+CL-USER> (string= "Marx" "marx" :start1 1 :start2 1)
+T
+
+;; not case sensitive:
 CL-USER> (string-equal "Marx" "marx")
 T
+
+;; and also:
 CL-USER> (string< "Groucho" "Zeppo")
 0
 CL-USER> (string< "groucho" "Zeppo")
@@ -844,6 +858,18 @@ CL-USER> (mismatch "Harpo Marx" "Zeppo Marx" :from-end t :test #'char=)
 ~~~
 
 and also `string/=`, `string-not-equal`, `string-not-lessp`, `string-not-greaterp`.
+
+## `string=` also compares symbols
+
+`string=` is also useful to compare the name of symbols without regard
+to their home package:
+
+```lisp
+(string= 'my-package::hello 'cl-user::hello)
+;; T
+```
+
+The function accepts *string designators* as arguments.
 
 ## String formatting: `format`
 
@@ -1097,7 +1123,7 @@ Of course, it is always possible to format a format string beforehand:
  (format nil directive "foo"))
 ~~~
 
-### Conditional Formatting
+### Conditional formatting
 
 Choose one value out of many options by specifying a number:
 
