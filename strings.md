@@ -778,14 +778,16 @@ And better yet, for more protection from a possibly custom readtable that would 
 
 There is no built-in function similar to `parse-integer` to parse
 other number types. The external library
-[parse-float](https://github.com/soemraws/parse-float) does exactly
-that. It doesn't use `read-from-string` so it is safe to use.
+[serapeum](https://github.com/ruricolist/serapeum/) has a function for
+this. It doesn't use `read-from-string` so it is safe to use.
+
+You can even ask it the output type, for example, a double float:
 
 ~~~lisp
-CL-USER> (ql:quickload "parse-float")
-CL-USER> (parse-float:parse-float "1.2e2")
-120.00001
-5
+* (ql:quickload "serapeum")
+* (serapeum:parse-float "23.4e2" :type 'double-float)
+2340.0d0
+;;    ^^ double
 ~~~
 
 LispWorks also has a [parse-float](http://www.lispworks.com/documentation/lw51/LWRM/html/lwref-228.htm) function.
