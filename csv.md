@@ -547,6 +547,90 @@ We can now manipulate columns: add, remove, rename, replace, transform… as wel
 Everything is in lisp-stat's documentation!
 
 
+## read-csv options
+
+We saw how to change the columns delimiter.
+
+`read-csv`'s lambda list is:
+
+```lisp
+(read-csv source :skip-first-row? skip-first-row?
+ :column-keys-or-function column-keys-or-function
+ :package package
+ :map-alist map-alist)
+```
+
+and its docstring:
+
+```txt
+Read a CSV file, stream, string or URL into a DATA-FRAME, which is returned.
+
+When SKIP-FIRST-ROW?, the first row is read separately and COLUMN-KEYS-OR-FUNCTION is used to form column keys.
+
+When COLUMN-KEYS-OR-FUNCTION is a sequence, it is used for column keys, regardless of the value of SKIP-FIRST-ROW?.
+
+PACKAGE indicates the package to intern column names into.
+
+MAP-ALIST maps values during the import. This is useful if you want special mappings for missing, though the mechanism is general.
+
+Returns two values, the data-frame and the source
+```
+
+We'll start by handling missing values.
+
+
+### Missing values as `:NA` or `nil`
+
+Missing values are by default returned as `:NA`. lisp-stat then has
+functions to analyse them, replace them, delete them, etc.
+
+You can configure the mapping with `:map-alist`. Its default value is
+
+```lisp
+'((""   . :na) ("NA" . :na))
+```
+
+To get nils instead we do:
+
+~~~lisp
+LS-USER> (read-csv file :map-alist '(("" . nil)))
+~~~
+
+### Column keys as symbols or keywords
+
+We can get all they keys of our CSV file with `keys`:
+
+~~~lisp
+LS-USER> (keys *persons-df*)
+;; => #(NAME AGE LISPER)
+~~~
+
+We get a vector of symbols.
+
+Symbols live in a package, so these symbols are actually:
+
+    #(DATA-FRAME:NAME LS-USER:AGE LS-USER:LISPER)
+
+When you call `read-csv` from another package, these symbols will be
+interned in the current `*package*`, which may make it harder to
+manipulate keys with symbols (we recall that you can compare symbols
+disregarding their home package with `string=`).
+
+There are two ways to change this.
+
+First, use the `read-csv`'s `:package` argument:
+
+~~~lisp
+LS-USER> (read-csv file :package "MY-PACKAGE")
+~~~
+
+Second, get column keys as keywords:
+
+~~~lisp
+LS-USER> (read-csv file :column-keys-or-function #'dfio:string-to-keyword)
+~~~
+
+
 # Utilities
 
 ## Print data in an ascii table
