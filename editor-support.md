@@ -483,9 +483,9 @@ It is available as a binary.
 > represent the best-in-class developer experience of a properly
 > configured editor plugin.
 
-- [Miricl](https://github.com/ak-coram/miricl) playground: https://ak-coram.github.io/miricl/
+- [Miricl](https://github.com/ak-coram/miricl) playground: [https://ak-coram.github.io/miricl/](https://ak-coram.github.io/miricl/)
 
-- ICL in the browser: https://atgreen.github.io/evergreen/icl/ (30MB)
+- ICL in the browser: [https://atgreen.github.io/evergreen/icl/](https://atgreen.github.io/evergreen/icl/) (30MB)
   - "ICL normally needs a web server, a WebSocket, threads and a second Lisp reached through Slynk. A web page has none of those, so the port loads ICL's source unchanged on small stand-ins and evaluates in the same image. You get the editor, package browser, inspector, class graphs and notebooks, and with Lisp-Stat in the image you can drop a CSV file into a notebook and get a data frame with a table and a chart."
   - "The profiler, coverage, ,sql, and a few more features don't work there."
 
