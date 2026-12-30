@@ -426,8 +426,7 @@ You can [see a live Jupyter notebook written in Lisp here](https://nbviewer.jupy
 ![](assets/jupyterpreview.png)
    pdf-include-end -->
 
-There is also [Darkmatter](https://github.com/tamamu/darkmatter), a notebook-style
-Common Lisp environment, built in Common Lisp.
+<!-- There was also [Darkmatter](https://github.com/tamamu/darkmatter), a notebook-style Common Lisp environment, built in Common Lisp. -->
 
 
 ## REPLs
