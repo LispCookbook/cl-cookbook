@@ -6,6 +6,10 @@ The editor of choice is still [Emacs](https://www.gnu.org/software/emacs/), but 
 
 For newcomers to the ecosystem, we advise to first try the ICL enhanced REPL and `mine`.
 
+Today, we have options to try Common Lisp in the browser. We'd like to
+warn our readers that while these are cool, they don't offer the best
+development experience that you'd have with a proper editor plugin.
+
 ## Emacs
 
 [SLIME](https://github.com/slime/slime/) is the Superior Lisp
@@ -414,6 +418,8 @@ highlighting of errors and warnings, a REPL, and a project skeleton creator.
 
 ## Notebooks
 
+[live JupyterLite playground](https://wiki3-ai.github.io/jscl-kernel/) (a WASM powered Jupyter running in the browser). Project source: [jscl-kernel](https://github.com/wiki3-ai/jscl-kernel).
+
 [common-lisp-jupyter](https://github.com/yitzchak/common-lisp-jupyter) is a Common Lisp
 kernel for Jupyter notebooks.
 
@@ -470,6 +476,20 @@ It is available as a binary.
 <!-- pdf-include-start
 ![](assets/cl-repl.png)
    pdf-include-end -->
+
+## WASM: Common Lisp in the browser
+
+> ⚠ While these projects allow to run CL in the browser, they don't
+> represent the best-in-class developer experience of a properly
+> configured editor plugin.
+
+- [Miricl](https://github.com/ak-coram/miricl) playground: https://ak-coram.github.io/miricl/
+
+- ICL in the browser: https://atgreen.github.io/evergreen/icl/ (30MB)
+  - "ICL normally needs a web server, a WebSocket, threads and a second Lisp reached through Slynk. A web page has none of those, so the port loads ICL's source unchanged on small stand-ins and evaluates in the same image. You get the editor, package browser, inspector, class graphs and notebooks, and with Lisp-Stat in the image you can drop a CSV file into a notebook and get a data frame with a table and a chart."
+  - "The profiler, coverage, ,sql, and a few more features don't work there."
+
+See also the JupyterLite notebook linked above.
 
 
 ## Others
